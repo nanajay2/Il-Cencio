@@ -160,7 +160,7 @@ export function AbsencesScreen({ house, currentUserId, absences, onAdd, onUpdate
                 aria-label={fmt(d)}
                 className={
                   'h-10 border-0 p-0 text-[.875rem] font-semibold cursor-pointer ' + radius + ' ' +
-                  (isEdge ? 'bg-primary text-white' : inRange ? 'bg-primary-soft text-primary' : d < today ? 'bg-transparent text-ink-2' : 'bg-transparent text-ink')
+                  (isEdge ? 'bg-primary text-white' : inRange ? 'bg-primary-soft text-primary-ink' : d < today ? 'bg-transparent text-ink-2' : 'bg-transparent text-ink')
                 }
               >
                 {+d.split('-')[2]}

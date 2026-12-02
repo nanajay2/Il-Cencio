@@ -83,7 +83,7 @@ export function CreateHouseScreen({ onSuccess, onBack }) {
   if (step === 1) return (
     <div className="min-h-screen bg-page flex flex-col items-center justify-center p-6 gap-4">
       <div className="text-center mb-2">
-        <div className="font-display font-extrabold text-[1.8rem] text-primary">Crea la tua casa</div>
+        <div className="font-display font-extrabold text-[1.8rem] text-primary-ink">Crea la tua casa</div>
         <p className="text-[.85rem] text-ink-2 mt-1">Configurerai stanze e coinquilini dopo</p>
       </div>
 
@@ -112,7 +112,7 @@ export function CreateHouseScreen({ onSuccess, onBack }) {
         Continua <ArrowRight size={18} />
       </button>
 
-      <button onClick={onBack} className="text-[.82rem] text-ink-2 border-0 bg-transparent cursor-pointer hover:text-primary transition-colors py-1 flex items-center gap-1">
+      <button onClick={onBack} className="text-[.82rem] text-ink-2 border-0 bg-transparent cursor-pointer hover:text-primary-ink transition-colors py-1 flex items-center gap-1">
         <ArrowLeft size={14} /> Torna indietro
       </button>
     </div>
@@ -122,7 +122,7 @@ export function CreateHouseScreen({ onSuccess, onBack }) {
   if (step === 2) return (
     <div className="min-h-screen bg-page flex flex-col items-center justify-center p-6 gap-4">
       <div className="text-center mb-2">
-        <div className="font-display font-extrabold text-[1.8rem] text-primary">Coinquilini</div>
+        <div className="font-display font-extrabold text-[1.8rem] text-primary-ink">Coinquilini</div>
         <p className="text-[.85rem] text-ink-2 mt-1">
           Aggiungi chi vivrà in questa casa: potranno attivare il proprio accesso con la loro email. Potrai farlo anche dopo.
         </p>
@@ -171,7 +171,7 @@ export function CreateHouseScreen({ onSuccess, onBack }) {
         {pendingNames.length > 0 ? 'Continua' : 'Salta, li aggiungo dopo'} <ArrowRight size={18} />
       </button>
 
-      <button onClick={() => setStep(1)} className="text-[.82rem] text-ink-2 border-0 bg-transparent cursor-pointer hover:text-primary transition-colors py-1 flex items-center gap-1">
+      <button onClick={() => setStep(1)} className="text-[.82rem] text-ink-2 border-0 bg-transparent cursor-pointer hover:text-primary-ink transition-colors py-1 flex items-center gap-1">
         <ArrowLeft size={14} /> Torna indietro
       </button>
     </div>
@@ -181,7 +181,7 @@ export function CreateHouseScreen({ onSuccess, onBack }) {
   if (step === 3) return (
     <div className="min-h-screen bg-page flex flex-col items-center justify-center p-6 gap-4">
       <div className="text-center mb-2">
-        <div className="font-display font-extrabold text-[1.8rem] text-primary">Rotazione</div>
+        <div className="font-display font-extrabold text-[1.8rem] text-primary-ink">Rotazione</div>
         <p className="text-[.85rem] text-ink-2 mt-1">Con che frequenza ruotano i turni?</p>
       </div>
 
@@ -222,7 +222,7 @@ export function CreateHouseScreen({ onSuccess, onBack }) {
         {loading ? 'Creazione…' : <>Crea casa <Home size={18} /></>}
       </button>
 
-      {!session && <button onClick={() => { setError(null); setStep(2); }} className="text-[.82rem] text-ink-2 border-0 bg-transparent cursor-pointer hover:text-primary transition-colors py-1 flex items-center gap-1">
+      {!session && <button onClick={() => { setError(null); setStep(2); }} className="text-[.82rem] text-ink-2 border-0 bg-transparent cursor-pointer hover:text-primary-ink transition-colors py-1 flex items-center gap-1">
         <ArrowLeft size={14} /> Torna indietro
       </button>}
     </div>
@@ -232,8 +232,8 @@ export function CreateHouseScreen({ onSuccess, onBack }) {
   return (
     <div className="min-h-screen bg-page flex flex-col items-center justify-center p-6 gap-4">
       <div className="text-center mb-2">
-        <div className="flex justify-center text-primary"><PartyPopper size={40} /></div>
-        <div className="font-display font-extrabold text-[1.8rem] text-primary">Casa creata!</div>
+        <div className="flex justify-center text-primary-ink"><PartyPopper size={40} /></div>
+        <div className="font-display font-extrabold text-[1.8rem] text-primary-ink">Casa creata!</div>
         <p className="text-[.85rem] text-ink-2 mt-1 max-w-[340px]">
           Per far entrare i coinquilini apri <Users size={13} className="inline align-[-2px]" /> Coinquilini
           e condividi il <strong>link d'invito</strong> o il QR: potranno registrarsi da soli con la propria email.

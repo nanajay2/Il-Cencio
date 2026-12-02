@@ -19,7 +19,7 @@ const dangerCls =
   'border-0 bg-transparent cursor-pointer text-ink-2 w-11 h-11 flex items-center justify-center rounded-[12px] transition-all hover:text-red hover:bg-red-pale';
 
 const linkBtnCls =
-  'border-0 bg-transparent cursor-pointer text-primary text-[.72rem] font-bold px-[6px] py-[3px] rounded-md transition-all hover:bg-soft flex items-center gap-1';
+  'border-0 bg-transparent cursor-pointer text-primary-ink text-[.72rem] font-bold px-[6px] py-[3px] rounded-md transition-all hover:bg-soft flex items-center gap-1';
 
 // Link + QR condivisibili (FEAT-06): sostituiscono il vecchio codice
 // esadecimale. `buildInvite` genera un token via API e il QR client-side
@@ -64,7 +64,7 @@ function InviteBlock({ houseId, userId }) {
     <div className="flex flex-col items-center gap-2 mt-1">
       {qr && <img src={qr} alt="QR invito" width={160} height={160} className="rounded-[12px] border border-border" />}
       <div className="flex items-center gap-2 w-full">
-        <code className="flex-1 text-[.72rem] font-mono bg-soft border border-border rounded-[12px] py-2 px-2 text-primary truncate">
+        <code className="flex-1 text-[.72rem] font-mono bg-soft border border-border rounded-[12px] py-2 px-2 text-primary-ink truncate">
           {link}
         </code>
         <button onClick={copyLink} className={btnCls + ' flex items-center gap-1.5'}>

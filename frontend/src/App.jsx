@@ -22,11 +22,14 @@ import { RoomsScreen }        from './components/RoomsScreen.jsx';
 import { CoinquiliniScreen }  from './components/CoinquiliniScreen.jsx';
 import { RotationScreen }     from './components/RotationScreen.jsx';
 import { InstallGate }        from './components/InstallGate.jsx';
+import { Snowfall }           from './components/Snowfall.jsx';
 import { useWeeks }           from './hooks/useWeeks.js';
 import { useAbsences }        from './hooks/useAbsences.js';
 import { useHouse }           from './hooks/useHouse.js';
 import { useSwaps }           from './hooks/useSwaps.js';
 import { usePush }            from './hooks/usePush.js';
+import { useSeasonalTheme }   from './hooks/useSeasonalTheme.js';
+import { ThemeContext }       from './lib/theme.js';
 import { api }                from './api.js';
 import { supabase }           from './lib/supabase.js';
 import { isCurW, todayStr }   from './constants.js';
@@ -81,6 +84,7 @@ function capturePendingInviteToken() {
 
 export default function App() {
   // view: 'loading' | 'auth' | 'choose-house' | 'join-house' | 'create-house' | 'app'
+  const seasonalTheme = useSeasonalTheme();
   const [view, setView] = useState('loading');
   const [authSession, setAuthSession] = useState(undefined); // undefined = non ancora controllata
   const [loadError, setLoadError] = useState(null);
@@ -557,9 +561,10 @@ export default function App() {
   const pendingSwaps = swapsHook.swaps.filter(s => s.toUserId === userId && s.status === 'pending').length;
 
   return (
-    <>
+    <ThemeContext.Provider value={{ xmas: seasonalTheme.xmas, dark: seasonalTheme.dark }}>
+      {seasonalTheme.xmas && <Snowfall />}
       <main
-        className="px-5 flex flex-col gap-4"
+        className="relative z-[1] px-5 flex flex-col gap-4"
         style={{
           paddingTop: 'calc(env(safe-area-inset-top) + 1rem)',
           paddingBottom: 'calc(env(safe-area-inset-bottom) + 6.5rem)',
@@ -765,6 +770,6 @@ export default function App() {
 
       {/* <CatMascot weeks={weeks} userId={userId} /> */}
       <Toast toast={toast} />
-    </>
+    </ThemeContext.Provider>
   );
 }

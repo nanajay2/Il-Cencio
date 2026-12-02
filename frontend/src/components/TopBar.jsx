@@ -11,7 +11,7 @@ export function TopBar({ houseName, userName, notificationsOff, onOpenSwitcher, 
         aria-label={`Cambia casa, casa attiva: ${houseName}`}
         className="min-w-0 h-11 pl-3 pr-3.5 rounded-full border border-border bg-card text-ink text-[.875rem] font-semibold cursor-pointer flex items-center gap-1.5"
       >
-        <Home size={18} className="text-primary flex-shrink-0" aria-hidden="true" />
+        <Home size={18} className="text-primary-ink flex-shrink-0" aria-hidden="true" />
         <span className="truncate">{houseName || 'Il Cencio'}</span>
         <ChevronDown size={16} strokeWidth={2.4} className="text-ink-2 flex-shrink-0" aria-hidden="true" />
       </button>

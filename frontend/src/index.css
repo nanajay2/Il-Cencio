@@ -19,6 +19,66 @@
   --color-soap-dark:    #E9B437;
   --color-red:          #C2452D;
   --color-red-pale:     #F7E0D9;
+
+  /* Ruoli separati dai colori di base, così i temi possono cambiarli da soli */
+  --color-primary-ink:  #1D6F5F; /* testo e icone verdi */
+  --color-on-soap:      #17241F; /* testo sopra il giallo */
+  --color-turn:         #1D6F5F; /* card "Il tuo turno" */
+  --color-on-turn:      #CFE6DE;
+  --color-header:       transparent; /* fascia dietro l'intestazione di Oggi */
+  --color-flake:        #C5D3DC;
+}
+
+/* ── Tema natalizio ─────────────────────────────────────────
+   Variante chiara "Bosco e bacche" e scura "Notte di neve": le imposta
+   useSeasonalTheme su <html data-theme>, la scura se il telefono è in scuro. */
+:root[data-theme="xmas-light"] {
+  --color-page:         #F6F1E7;
+  --color-card:         #FFFDF8;
+  --color-ink:          #1E2A22;
+  --color-ink-2:        #5B6158;
+  --color-border:       #E6DDCB;
+  --color-soft:         #EFE7D6;
+  --color-strong:       #CFC4AE;
+  --color-primary:      #1F5A43;
+  --color-primary-dark: #163F2F;
+  --color-primary-soft: #DDEBE1;
+  --color-primary-ink:  #1F5A43;
+  --color-on-primary:   #CFE3D6;
+  --color-soap:         #E2B44A;
+  --color-soap-dark:    #D29F2F;
+  --color-on-soap:      #1E2A22;
+  --color-red:          #B3263E;
+  --color-red-pale:     #F6DCE0;
+  --color-turn:         #B3263E;
+  --color-on-turn:      #F7D7DC;
+  --color-header:       #1F5A43;
+  --color-flake:        #C9D6DF;
+}
+
+:root[data-theme="xmas-dark"] {
+  color-scheme: dark;
+  --color-page:         #0E1A2B;
+  --color-card:         #172840;
+  --color-ink:          #EAF0F5;
+  --color-ink-2:        #A9B8C8;
+  --color-border:       #243852;
+  --color-soft:         #22354F;
+  --color-strong:       #3A5170;
+  --color-primary:      #24785A;
+  --color-primary-dark: #1C6249;
+  --color-primary-soft: #1D3A3A;
+  --color-primary-ink:  #6CC9A3;
+  --color-on-primary:   #CFE6DE;
+  --color-soap:         #F2C14E;
+  --color-soap-dark:    #E0AE38;
+  --color-on-soap:      #1B1405;
+  --color-red:          #F08A72;
+  --color-red-pale:     #3A2430;
+  --color-turn:         #8E2433;
+  --color-on-turn:      #F3CDD3;
+  --color-header:       transparent;
+  --color-flake:        #FFFFFF;
 }
 
 body {
@@ -41,6 +101,20 @@ button { font-family: inherit; }
 @keyframes catWiggle   { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
 @keyframes sparkleAnim { 0% { transform: scale(0); opacity: 1; } 70% { opacity: .6; } 100% { transform: scale(2.8); opacity: 0; } }
 @keyframes spin        { to { transform: rotate(360deg); } }
+@keyframes snowFall    { 0% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(14px, 52vh, 0); } 100% { transform: translate3d(-6px, 105vh, 0); } }
+@keyframes twinkle     { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* ── Neve e lucine (tema natalizio) ──────────────────────── */
+.snowfall { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.flake {
+  position: absolute; top: -12px; border-radius: 50%; background: var(--color-flake);
+  animation-name: snowFall; animation-timing-function: linear; animation-iteration-count: infinite;
+}
+.xmas-bulb { animation: twinkle 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .snowfall { display: none; }
+  .xmas-bulb { animation: none; }
+}
 
 /* ── Done-btn: --accent è dinamico per chore, non gestibile in Tailwind ─── */
 .done-btn {

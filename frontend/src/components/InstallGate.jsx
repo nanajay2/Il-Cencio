@@ -23,7 +23,7 @@ export function InstallGate() {
   return (
     <div className="min-h-screen bg-page flex flex-col items-center justify-center p-6 gap-4">
       <div className="w-full max-w-[380px] bg-card rounded-2xl border border-border p-6 text-center flex flex-col gap-4">
-        <div className="flex justify-center text-primary"><Sparkles size={44} /></div>
+        <div className="flex justify-center text-primary-ink"><Sparkles size={44} /></div>
         <div className="font-display font-extrabold text-[1.6rem] text-ink leading-tight">Installa Il Cencio</div>
         <p className="text-[.85rem] text-ink-2">
           Per usare l'app devi prima installarla sulla schermata Home del tuo dispositivo.

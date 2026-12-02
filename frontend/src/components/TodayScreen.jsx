@@ -1,14 +1,33 @@
-import { Loader2, ClipboardList, DoorOpen } from 'lucide-react';
+import { Loader2, ClipboardList, DoorOpen, Snowflake } from 'lucide-react';
 import { DAYS, MONTHS_LONG } from '../constants.js';
 import { ChoreCard } from './ChoreCard.jsx';
 import { RoomIcon } from './RoomIcon.jsx';
 import { TopBar } from './TopBar.jsx';
 import { WeekAggregateView } from './WeekAggregateView.jsx';
+import { XmasLights, XmasMoon } from './XmasDecor.jsx';
+import { useTheme, daysToChristmas } from '../lib/theme.js';
 
 function todayLabel() {
   const now = new Date();
   const day = DAYS[now.getDay()];
   return `${day.charAt(0).toUpperCase()}${day.slice(1)} ${now.getDate()} ${MONTHS_LONG[now.getMonth()]}`;
+}
+
+// Chip "Mancano N giorni a Natale" fino al 25 dicembre.
+function ChristmasCountdown({ light }) {
+  const days = daysToChristmas();
+  if (days == null) return null;
+  const label = days === 0 ? 'Buon Natale!' : days === 1 ? 'Domani è Natale' : `Mancano ${days} giorni a Natale`;
+  return (
+    <span
+      className={
+        'inline-flex items-center gap-1.5 mt-2.5 px-3 py-1.5 rounded-full text-[.8125rem] font-bold ' +
+        (light ? 'bg-white/15 text-white' : 'bg-soft text-soap')
+      }
+    >
+      <Snowflake size={14} aria-hidden="true" /> {label}
+    </span>
+  );
 }
 
 export function TodayScreen({
@@ -20,22 +39,33 @@ export function TodayScreen({
   const others = assignments.filter(a => a.userId !== userId);
   const uncovered = week ? (house?.rooms ?? []).filter(r => !assignments.some(a => a.roomId === r.id)) : [];
   const doneCount = assignments.filter(a => a.done).length;
+  const theme = useTheme();
+  const xmasLight = theme.xmas && !theme.dark;
 
   return (
     <>
-      <TopBar
-        houseName={session.houseName}
-        userName={session.userName}
-        notificationsOff={notificationsOff}
-        onOpenSwitcher={onOpenSwitcher}
-        onOpenSettings={onOpenSettings}
-      />
+      <div
+        className={xmasLight
+          ? 'relative -mx-5 px-5 -mt-[calc(env(safe-area-inset-top)+1rem)] pt-[calc(env(safe-area-inset-top)+2.25rem)] pb-5 bg-header rounded-b-[32px] flex flex-col gap-4'
+          : 'flex flex-col gap-4'}
+      >
+        {xmasLight && <XmasLights />}
+        <TopBar
+          houseName={session.houseName}
+          userName={session.userName}
+          notificationsOff={notificationsOff}
+          onOpenSwitcher={onOpenSwitcher}
+          onOpenSettings={onOpenSettings}
+        />
 
-      <div>
-        <p className="text-[.875rem] text-ink-2">{todayLabel()}</p>
-        <h1 className="font-display font-extrabold text-[2rem] leading-[1.1] tracking-[-.02em] mt-0.5 break-words">
-          Ciao, {session.userName}
-        </h1>
+        <div className="relative">
+          {theme.xmas && theme.dark && <XmasMoon />}
+          <p className={'text-[.875rem] ' + (xmasLight ? 'text-on-primary' : 'text-ink-2')}>{todayLabel()}</p>
+          <h1 className={'font-display font-extrabold text-[2rem] leading-[1.1] tracking-[-.02em] mt-0.5 break-words ' + (xmasLight ? 'text-white' : '')}>
+            {theme.xmas ? 'Buone feste' : 'Ciao'}, {session.userName}
+          </h1>
+          {theme.xmas && <ChristmasCountdown light={xmasLight} />}
+        </div>
       </div>
 
       {week ? (
@@ -121,7 +151,7 @@ export function TodayScreen({
         </section>
       ) : house?.rooms?.length === 0 && !loading ? (
         <section className="bg-card rounded-3xl p-6 text-center flex flex-col items-center gap-3">
-          <DoorOpen size={36} className="text-primary" aria-hidden="true" />
+          <DoorOpen size={36} className="text-primary-ink" aria-hidden="true" />
           <div>
             <p className="font-display font-bold text-[1.25rem]">Mancano le stanze</p>
             <p className="text-[.875rem] text-ink-2 mt-1">Aggiungi le stanze della casa: i turni si creano da soli.</p>
@@ -129,7 +159,7 @@ export function TodayScreen({
           <button
             type="button"
             onClick={onAddRooms}
-            className="w-full h-[52px] rounded-2xl border-0 bg-soap text-ink text-[1rem] font-bold cursor-pointer hover:bg-soap-dark transition-colors"
+            className="w-full h-[52px] rounded-2xl border-0 bg-soap text-on-soap text-[1rem] font-bold cursor-pointer hover:bg-soap-dark transition-colors"
           >
             Aggiungi stanze
           </button>

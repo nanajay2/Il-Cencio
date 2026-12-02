@@ -22,10 +22,15 @@ function contrast(a, b) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-// Versione molto chiara del colore, per gli sfondi.
-export function tint(hex, amount = 0.2) {
-  const mixed = parse(hex).map(v => Math.round(255 + (v - 255) * amount));
-  return `rgb(${mixed.join(', ')})`;
+// Il colore mescolato al fondo (bianco di default): amount è la quota del colore.
+function mix(rgb, base, amount) {
+  return rgb.map((v, i) => Math.round(base[i] + (v - base[i]) * amount));
+}
+
+// Versione tenue del colore, per gli sfondi. Sul tema scuro si passa il
+// colore delle card come fondo, così la tinta resta scura.
+export function tint(hex, amount = 0.2, baseHex = WHITE) {
+  return `rgb(${mix(parse(hex), parse(baseHex), amount).join(', ')})`;
 }
 
 // Testo leggibile sopra il colore pieno.
@@ -34,9 +39,16 @@ export function readableOn(hex) {
   return contrast(rgb, [255, 255, 255]) >= 4.5 ? WHITE : INK;
 }
 
-// Testo sopra la tinta: il colore stesso se si legge, altrimenti inchiostro.
-export function textOnTint(hex, amount = 0.2) {
+// Testo sopra la tinta: il colore stesso se si legge, altrimenti inkHex.
+export function textOnTint(hex, amount = 0.2, baseHex = WHITE, inkHex = INK) {
   const rgb = parse(hex);
-  const bg = rgb.map(v => Math.round(255 + (v - 255) * amount));
-  return contrast(rgb, bg) >= 4.5 ? `#${rgb.map(v => v.toString(16).padStart(2, '0')).join('')}` : INK;
+  const bg = mix(rgb, parse(baseHex), amount);
+  return contrast(rgb, bg) >= 4.5 ? `#${rgb.map(v => v.toString(16).padStart(2, '0')).join('')}` : inkHex;
+}
+
+// Parametri della tinta dei giorni nel calendario, per tema.
+export function dayTintOptions(dark) {
+  return dark
+    ? { amount: 0.38, base: '#172840', ink: '#EAF0F5' }
+    : { amount: 0.2, base: WHITE, ink: INK };
 }

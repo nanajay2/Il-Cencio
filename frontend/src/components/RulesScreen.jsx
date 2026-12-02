@@ -142,7 +142,7 @@ export function RulesScreen({
                         <span className="ml-1.5">{describeRule(r, house.rooms, house.users)}</span>
                       </span>
                       <span className="flex items-center gap-1 flex-shrink-0">
-                        <button onClick={() => startEditRule(r)} aria-label="Modifica regola" className={dangerCls + ' hover:text-primary hover:bg-soft'}><Pencil size={18} strokeWidth={1.8} /></button>
+                        <button onClick={() => startEditRule(r)} aria-label="Modifica regola" className={dangerCls + ' hover:text-primary-ink hover:bg-soft'}><Pencil size={18} strokeWidth={1.8} /></button>
                         <button onClick={() => onRemoveRule(r.id)} aria-label="Elimina regola" className={dangerCls}><X size={18} strokeWidth={1.8} /></button>
                       </span>
                     </div>

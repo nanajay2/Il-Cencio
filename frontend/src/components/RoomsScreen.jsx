@@ -165,7 +165,7 @@ export function RoomsScreen({ house, onAddRoom, onEditRoom, onRemoveRoom, onClos
                     <span className="w-3.5 h-3.5 rounded-full inline-block" style={{ background: r.color }} />
                   </span>
                   <span className="flex items-center gap-1 flex-shrink-0">
-                    <button onClick={() => startEdit(r)} aria-label={`Modifica ${r.name}`} className={dangerCls + ' hover:text-primary hover:bg-soft'}><Pencil size={18} strokeWidth={1.8} /></button>
+                    <button onClick={() => startEdit(r)} aria-label={`Modifica ${r.name}`} className={dangerCls + ' hover:text-primary-ink hover:bg-soft'}><Pencil size={18} strokeWidth={1.8} /></button>
                     <button onClick={() => onRemoveRoom(r.id)} aria-label={`Elimina ${r.name}`} className={dangerCls}><X size={18} strokeWidth={1.8} /></button>
                   </span>
                 </div>

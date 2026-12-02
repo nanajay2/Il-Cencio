@@ -93,15 +93,15 @@ export function LoginScreen() {
   if (signupDone) return (
     <div className="min-h-screen bg-page flex flex-col items-center justify-center p-6 gap-4">
       <div className="text-center mb-2 max-w-[340px]">
-        <div className="flex justify-center text-primary mb-2"><Mail size={40} /></div>
-        <div className="font-display font-extrabold text-[1.6rem] text-primary">Controlla la tua email</div>
+        <div className="flex justify-center text-primary-ink mb-2"><Mail size={40} /></div>
+        <div className="font-display font-extrabold text-[1.6rem] text-primary-ink">Controlla la tua email</div>
         <p className="text-[.85rem] text-ink-2 mt-2">
           Ti abbiamo mandato un link di conferma a <strong>{email}</strong>. Aprilo: tornerai automaticamente qui già connessa/o, senza fare altro.
         </p>
       </div>
       <button
         onClick={() => { setSignupDone(false); setMode('signin'); }}
-        className="text-[.82rem] text-ink-2 border-0 bg-transparent cursor-pointer hover:text-primary transition-colors py-1 flex items-center gap-1"
+        className="text-[.82rem] text-ink-2 border-0 bg-transparent cursor-pointer hover:text-primary-ink transition-colors py-1 flex items-center gap-1"
       >
         <ArrowLeft size={14} /> Ho sbagliato email, torna indietro
       </button>
@@ -163,7 +163,7 @@ export function LoginScreen() {
 
       <button
         onClick={() => { setMode(m => m === 'signin' ? 'signup' : 'signin'); setError(null); }}
-        className="text-[.82rem] text-ink-2 border-0 bg-transparent cursor-pointer hover:text-primary transition-colors py-1"
+        className="text-[.82rem] text-ink-2 border-0 bg-transparent cursor-pointer hover:text-primary-ink transition-colors py-1"
       >
         {mode === 'signin' ? 'Non hai un account? Registrati' : 'Hai già un account? Accedi'}
       </button>

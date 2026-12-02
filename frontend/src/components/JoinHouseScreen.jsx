@@ -75,7 +75,7 @@ export function JoinHouseScreen({ onSuccess, onBack, initialToken, houses = [], 
   // ── Step: risoluzione token in corso ───────────────────────────────
   if (step === 'resolving') return (
     <div className="min-h-screen bg-page flex items-center justify-center">
-      <Loader2 size={32} className="animate-spin text-primary" />
+      <Loader2 size={32} className="animate-spin text-primary-ink" />
     </div>
   );
 
@@ -84,7 +84,7 @@ export function JoinHouseScreen({ onSuccess, onBack, initialToken, houses = [], 
     <div className="min-h-screen bg-page flex flex-col items-center justify-center p-6 gap-4">
       <div className="text-center mb-2">
         <div className="text-[.8rem] text-ink-2 uppercase tracking-[.08em]">{personal.houseName}</div>
-        <div className="font-display font-extrabold text-[1.8rem] text-primary">Ciao, {personal.userName}!</div>
+        <div className="font-display font-extrabold text-[1.8rem] text-primary-ink">Ciao, {personal.userName}!</div>
         <p className="text-[.85rem] text-ink-2 mt-1">Confermi di essere tu?</p>
       </div>
 
@@ -98,7 +98,7 @@ export function JoinHouseScreen({ onSuccess, onBack, initialToken, houses = [], 
         {loading ? 'Un attimo…' : <>Sì, sono io <ArrowRight size={18} /></>}
       </button>
 
-      <button onClick={onBack} className="text-[.82rem] text-ink-2 border-0 bg-transparent cursor-pointer hover:text-primary transition-colors py-1 flex items-center gap-1">
+      <button onClick={onBack} className="text-[.82rem] text-ink-2 border-0 bg-transparent cursor-pointer hover:text-primary-ink transition-colors py-1 flex items-center gap-1">
         <ArrowLeft size={14} /> Non sono io
       </button>
     </div>
@@ -108,8 +108,8 @@ export function JoinHouseScreen({ onSuccess, onBack, initialToken, houses = [], 
   if (step === 'no-invite') return (
     <div className="min-h-screen bg-page flex flex-col items-center justify-center p-6 gap-4">
       <div className="text-center mb-2">
-        <div className="flex justify-center text-primary mb-2"><Link2 size={36} /></div>
-        <div className="font-display font-extrabold text-[1.8rem] text-primary">Entra in una casa</div>
+        <div className="flex justify-center text-primary-ink mb-2"><Link2 size={36} /></div>
+        <div className="font-display font-extrabold text-[1.8rem] text-primary-ink">Entra in una casa</div>
         <p className="text-[.85rem] text-ink-2 mt-1 max-w-[300px]">
           Per entrare serve il link d'invito (o il QR): chiedilo a un coinquilino, lo trova in Coinquilini.
           Poi aprilo da questo telefono.
@@ -118,7 +118,7 @@ export function JoinHouseScreen({ onSuccess, onBack, initialToken, houses = [], 
 
       {error && <p className="text-[.82rem] text-red text-center max-w-[280px]">{error}</p>}
 
-      <button onClick={onBack} className="text-[.82rem] text-ink-2 border-0 bg-transparent cursor-pointer hover:text-primary transition-colors py-1 flex items-center gap-1">
+      <button onClick={onBack} className="text-[.82rem] text-ink-2 border-0 bg-transparent cursor-pointer hover:text-primary-ink transition-colors py-1 flex items-center gap-1">
         <ArrowLeft size={14} /> Torna indietro
       </button>
     </div>
@@ -129,7 +129,7 @@ export function JoinHouseScreen({ onSuccess, onBack, initialToken, houses = [], 
     <div className="min-h-screen bg-page flex flex-col items-center justify-center p-6 gap-4">
       <div className="text-center mb-2">
         <div className="text-[.8rem] text-ink-2 uppercase tracking-[.08em]">{house.houseName}</div>
-        <div className="font-display font-extrabold text-[1.8rem] text-primary">Chi sei?</div>
+        <div className="font-display font-extrabold text-[1.8rem] text-primary-ink">Chi sei?</div>
       </div>
 
       <div className="w-full max-w-[320px] flex flex-col gap-2">
@@ -152,7 +152,7 @@ export function JoinHouseScreen({ onSuccess, onBack, initialToken, houses = [], 
 
         <button
           onClick={() => { setError(null); setNewName(''); setStep('new-name'); }}
-          className="w-full border border-dashed border-border rounded-2xl py-3.5 px-4 text-center text-[.9rem] text-ink-2 cursor-pointer hover:border-primary hover:text-primary transition-colors bg-transparent"
+          className="w-full border border-dashed border-border rounded-2xl py-3.5 px-4 text-center text-[.9rem] text-ink-2 cursor-pointer hover:border-primary hover:text-primary-ink transition-colors bg-transparent"
         >
           + Sono nuovo, non sono in lista
         </button>
@@ -160,7 +160,7 @@ export function JoinHouseScreen({ onSuccess, onBack, initialToken, houses = [], 
 
       {error && <p className="text-[.82rem] text-red text-center max-w-[280px]">{error}</p>}
 
-      <button onClick={onBack} className="text-[.82rem] text-ink-2 border-0 bg-transparent cursor-pointer hover:text-primary transition-colors py-1 flex items-center gap-1">
+      <button onClick={onBack} className="text-[.82rem] text-ink-2 border-0 bg-transparent cursor-pointer hover:text-primary-ink transition-colors py-1 flex items-center gap-1">
         <ArrowLeft size={14} /> Torna indietro
       </button>
     </div>
@@ -170,7 +170,7 @@ export function JoinHouseScreen({ onSuccess, onBack, initialToken, houses = [], 
   return (
     <div className="min-h-screen bg-page flex flex-col items-center justify-center p-6 gap-4">
       <div className="text-center mb-2">
-        <div className="font-display font-extrabold text-[1.8rem] text-primary">Come ti chiami?</div>
+        <div className="font-display font-extrabold text-[1.8rem] text-primary-ink">Come ti chiami?</div>
         <p className="text-[.85rem] text-ink-2 mt-1">Sarai aggiunto a {house.houseName}</p>
       </div>
 
@@ -195,7 +195,7 @@ export function JoinHouseScreen({ onSuccess, onBack, initialToken, houses = [], 
         {loading ? 'Un attimo…' : <>Entra <ArrowRight size={18} /></>}
       </button>
 
-      <button onClick={() => { setStep('select'); setError(null); }} className="text-[.82rem] text-ink-2 border-0 bg-transparent cursor-pointer hover:text-primary transition-colors py-1 flex items-center gap-1">
+      <button onClick={() => { setStep('select'); setError(null); }} className="text-[.82rem] text-ink-2 border-0 bg-transparent cursor-pointer hover:text-primary-ink transition-colors py-1 flex items-center gap-1">
         <ArrowLeft size={14} /> Torna alla lista
       </button>
     </div>

@@ -36,8 +36,8 @@ export function RecalculateModal({ variant, onChoose }) {
   return (
     <div className="fixed inset-0 bg-[rgba(23,36,31,.6)] backdrop-blur-[4px] z-[600] flex items-center justify-center p-6">
       <div role="dialog" aria-modal="true" className="bg-card rounded-[24px] p-6 max-w-[340px] w-full shadow-[0_20px_60px_rgba(0,0,0,.45)] text-center">
-        <div className="flex justify-center text-primary mb-2"><CalendarClock size={32} /></div>
-        <div className="font-display font-extrabold text-[1.35rem] text-primary mb-1">{v.title}</div>
+        <div className="flex justify-center text-primary-ink mb-2"><CalendarClock size={32} /></div>
+        <div className="font-display font-extrabold text-[1.35rem] text-primary-ink mb-1">{v.title}</div>
         <p className="text-[.85rem] text-ink-2 mb-5">{v.text}</p>
         <div className="flex flex-col gap-2">
           <button
@@ -48,7 +48,7 @@ export function RecalculateModal({ variant, onChoose }) {
           </button>
           <button
             onClick={onSecondary}
-            className="w-full bg-transparent text-primary font-bold text-[.9rem] rounded-2xl py-3 border-[1.5px] border-border cursor-pointer hover:border-primary transition-colors"
+            className="w-full bg-transparent text-primary-ink font-bold text-[.9rem] rounded-2xl py-3 border-[1.5px] border-border cursor-pointer hover:border-primary transition-colors"
           >
             {v.secondary}
           </button>
