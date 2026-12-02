@@ -1,5 +1,6 @@
 import { Home, Share2, ChevronRight, DoorOpen, Users, ClipboardList, RotateCw, Coffee, Sparkles } from 'lucide-react';
 import { usePush } from '../hooks/usePush.js';
+import { useDailyReminders } from '../hooks/useDailyReminders.js';
 
 const ROTATION_LABELS = { weekly: 'Ogni settimana', monthly: 'Ogni mese' };
 
@@ -8,6 +9,25 @@ function rotationHint(house) {
     return house.rotationDays === 1 ? 'Ogni giorno' : `Ogni ${house.rotationDays} giorni`;
   }
   return ROTATION_LABELS[house.rotationType] ?? ROTATION_LABELS.weekly;
+}
+
+function Switch({ on, disabled, labelledBy, onClick }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      aria-labelledby={labelledBy}
+      disabled={disabled}
+      onClick={onClick}
+      className={
+        'w-[52px] h-8 rounded-full border-0 p-[3px] flex cursor-pointer transition-colors disabled:opacity-60 disabled:cursor-default flex-shrink-0 ' +
+        (on ? 'bg-primary justify-end' : 'bg-strong justify-start')
+      }
+    >
+      <span className="w-[26px] h-[26px] rounded-full bg-card shadow-[0_1px_3px_rgba(23,36,31,.25)]" />
+    </button>
+  );
 }
 
 function ManageRow({ icon: Icon, label, hint, onClick }) {
@@ -29,6 +49,7 @@ function ManageRow({ icon: Icon, label, hint, onClick }) {
 
 export function HouseScreen({ session, house, houseId, onOpenSwitcher, onOpenSub, onLogout, onLeaveHouse }) {
   const push = usePush();
+  const reminders = useDailyReminders(houseId);
   const isAdmin = session.isAdmin;
   const rules = house?.rules ?? [];
   const showRules = isAdmin || rules.length > 0;
@@ -125,6 +146,26 @@ export function HouseScreen({ session, house, houseId, onOpenSwitcher, onOpenSub
             Permesso negato. Riabilita le notifiche per questo sito dalle impostazioni del browser, poi tocca "Riprova".
           </p>
         )}
+
+
+        <div className="flex items-center gap-3 min-h-[52px] px-4 py-2 border-t border-soft">
+          <div className="flex-1 min-w-0">
+            <span id="daily-label" className="block text-[.9375rem] font-semibold">Promemoria giornalieri</span>
+            <span className="block text-[.8125rem] text-ink-2">
+              {reminders.error
+                ? `Impossibile salvare: ${reminders.error}`
+                : pushOn
+                ? 'Ogni mattina, solo se hai stanze ancora da fare nel turno.'
+                : 'Attiva prima le notifiche push.'}
+            </span>
+          </div>
+          <Switch
+            on={reminders.enabled && pushOn}
+            disabled={!pushOn || reminders.loading}
+            labelledBy="daily-label"
+            onClick={reminders.toggle}
+          />
+        </div>
 
         <button
           type="button"

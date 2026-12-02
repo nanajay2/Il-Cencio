@@ -277,4 +277,26 @@ router.delete('/:houseId/push/subscribe', ...protect, async (req, res) => {
   }
 });
 
+// ── Promemoria giornalieri (preferenza di chi chiama, per questa casa) ──
+
+router.get('/:houseId/reminders', ...protect, async (req, res) => {
+  try {
+    res.json({ dailyReminders: await db.getDailyReminders(req.params.houseId, req.userId) });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+router.put('/:houseId/reminders', ...protect, async (req, res) => {
+  const { dailyReminders } = req.body;
+  if (typeof dailyReminders !== 'boolean')
+    return res.status(400).json({ error: 'dailyReminders deve essere true o false' });
+  try {
+    await db.setDailyReminders(req.params.houseId, req.userId, dailyReminders);
+    res.json({ dailyReminders });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
 export default router;

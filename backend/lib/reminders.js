@@ -1,6 +1,7 @@
 import cron from 'node-cron';
 import { db } from './db.js';
 import { sendNotification } from './push.js';
+import { dailyReminderMessages } from './dailyReminders.js';
 
 function todayStr() {
   return new Date().toISOString().split('T')[0];
@@ -87,8 +88,30 @@ async function sendMissedTurnReminders() {
   }
 }
 
+// Ogni giorno, a chi ha attivato i promemoria giornalieri e ha ancora stanze
+// da fare nel turno in corso (esclusi primo e ultimo giorno, già coperti).
+export async function sendDailyReminders() {
+  const today = todayStr();
+  const houseIds = await db.getAllHouseIds();
+
+  for (const houseId of houseIds) {
+    try {
+      const enabled = await db.getDailyReminderUserIds(houseId);
+      if (enabled.size === 0) continue;
+      const weeks = await db.getWeeks(houseId);
+      const currentWeek = weeks.find(w => today >= w.start && today <= w.end);
+      await Promise.all(dailyReminderMessages(currentWeek, today, enabled).map(({ userId, payload }) =>
+        sendNotification(houseId, payload, userId)
+      ));
+    } catch (e) {
+      console.error(`Promemoria giornaliero fallito per casa ${houseId}:`, e.message);
+    }
+  }
+}
+
 // Ogni giorno alle 9:00, ora del server.
 export function startReminderCron() {
   cron.schedule('0 9 * * *', sendTurnReminders);
   cron.schedule('0 9 * * *', sendMissedTurnReminders);
+  cron.schedule('0 9 * * *', sendDailyReminders);
 }

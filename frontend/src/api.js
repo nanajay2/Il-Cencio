@@ -83,6 +83,9 @@ export const api = {
     req(`${h(houseId)}/push/subscribe`, { method: 'POST', body: JSON.stringify({ subscription }) }),
   pushUnsubscribe:(houseId, endpoint) =>
     req(`${h(houseId)}/push/subscribe`, { method: 'DELETE', body: JSON.stringify({ endpoint }) }),
+  getReminders:   (houseId) => req(`${h(houseId)}/reminders`),
+  setReminders:   (houseId, dailyReminders) =>
+    req(`${h(houseId)}/reminders`, { method: 'PUT', body: JSON.stringify({ dailyReminders }) }),
 
   // Scambio turni — fromUserId arriva dal JWT lato server, non dal body
   getSwaps:    (houseId)               => req(`${h(houseId)}/swaps`),
