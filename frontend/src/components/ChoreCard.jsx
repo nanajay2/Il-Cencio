@@ -2,6 +2,8 @@ import { Check, Undo2, Lock } from 'lucide-react';
 import { DAYS, MONTHS_LONG, fmtRange, isEditable, isCurW, isPastW, todayStr } from '../constants.js';
 import { Avatar } from './Avatar.jsx';
 import { RoomIcon } from './RoomIcon.jsx';
+import { Holly, BigSnowflake } from './XmasDecor.jsx';
+import { useTheme } from '../lib/theme.js';
 
 function deadline(week) {
   const d = new Date(week.end + 'T12:00:00Z');
@@ -19,6 +21,7 @@ function daysLeft(week) {
 export function ChoreCard({ assignment, absent, compact, week, onToggle, roomIndex, roomTotal }) {
   const { userId, roomId, userName, roomName, roomIcon, roomColor, done } = assignment;
   const editable = isEditable(week);
+  const theme = useTheme();
 
   // ── Riga compatta (altri coinquilini) ────────────────────────────
   if (compact) return (
@@ -46,17 +49,18 @@ export function ChoreCard({ assignment, absent, compact, week, onToggle, roomInd
   // ── Card principale (il mio turno) ───────────────────────────────
   const period = fmtRange(week.start, week.end);
   return (
-    <section aria-label={`Il tuo turno: ${roomName}`} className="bg-primary text-white rounded-3xl p-[18px] flex flex-col gap-3.5">
+    <section aria-label={`Il tuo turno: ${roomName}`} className="relative isolate overflow-hidden bg-turn text-white rounded-3xl p-[18px] flex flex-col gap-3.5">
+      {theme.xmas && <div className="absolute inset-0 -z-10">{theme.dark ? <BigSnowflake /> : <Holly />}</div>}
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[.75rem] font-bold uppercase tracking-[.08em] text-on-primary">
+        <span className="text-[.75rem] font-bold uppercase tracking-[.08em] text-on-turn">
           {roomTotal > 1 ? `Il tuo turno ${roomIndex}/${roomTotal}` : 'Il tuo turno'} · {period}
         </span>
         {done ? (
-          <span className="bg-card text-primary text-[.75rem] font-bold px-2.5 py-1 rounded-full flex-shrink-0">Completato</span>
+          <span className="bg-card text-primary-ink text-[.75rem] font-bold px-2.5 py-1 rounded-full flex-shrink-0">Completato</span>
         ) : absent ? (
           <span className="bg-card text-ink text-[.75rem] font-bold px-2.5 py-1 rounded-full flex-shrink-0">Sei assente</span>
         ) : isCurW(week) ? (
-          <span className="bg-soap text-ink text-[.75rem] font-bold px-2.5 py-1 rounded-full flex-shrink-0">{daysLeft(week)}</span>
+          <span className="bg-soap text-on-soap text-[.75rem] font-bold px-2.5 py-1 rounded-full flex-shrink-0">{daysLeft(week)}</span>
         ) : null}
       </div>
 
@@ -68,7 +72,7 @@ export function ChoreCard({ assignment, absent, compact, week, onToggle, roomInd
           <div className={'font-display font-bold text-[1.875rem] leading-[1.05] break-words ' + (done ? 'line-through' : '')}>
             {roomName}
           </div>
-          <div className="text-[.875rem] text-on-primary mt-1">
+          <div className="text-[.875rem] text-on-turn mt-1">
             {isPastW(week) ? 'Turno concluso' : deadline(week)}
           </div>
         </div>
@@ -90,7 +94,7 @@ export function ChoreCard({ assignment, absent, compact, week, onToggle, roomInd
         <button
           type="button"
           onClick={() => onToggle(week.id, userId, roomId)}
-          className="h-[52px] rounded-2xl border-0 bg-soap text-ink text-[1rem] font-bold cursor-pointer flex items-center justify-center gap-2 hover:bg-soap-dark transition-colors"
+          className="h-[52px] rounded-2xl border-0 bg-soap text-on-soap text-[1rem] font-bold cursor-pointer flex items-center justify-center gap-2 hover:bg-soap-dark transition-colors"
         >
           <Check size={20} strokeWidth={2.6} aria-hidden="true" /> Segna come fatto
         </button>

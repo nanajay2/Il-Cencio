@@ -38,7 +38,7 @@ export function LoadingScreen({ error, onRetry, onLogout }) {
         </>
       ) : (
         <div role="status" className="flex flex-col items-center gap-3">
-          <Loader2 size={32} className="animate-spin text-primary" aria-hidden="true" />
+          <Loader2 size={32} className="animate-spin text-primary-ink" aria-hidden="true" />
           <p className="text-[.875rem] text-ink-2">Un attimo…</p>
           {slow && <p className="text-[.8125rem] text-ink-2 max-w-[260px]">Ci sta mettendo più del solito, ancora qualche secondo.</p>}
         </div>

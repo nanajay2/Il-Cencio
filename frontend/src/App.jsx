@@ -22,11 +22,14 @@ import { RoomsScreen }        from './components/RoomsScreen.jsx';
 import { CoinquiliniScreen }  from './components/CoinquiliniScreen.jsx';
 import { RotationScreen }     from './components/RotationScreen.jsx';
 import { InstallGate }        from './components/InstallGate.jsx';
+import { Snowfall }           from './components/Snowfall.jsx';
 import { useWeeks }           from './hooks/useWeeks.js';
 import { useAbsences }        from './hooks/useAbsences.js';
 import { useHouse }           from './hooks/useHouse.js';
 import { useSwaps }           from './hooks/useSwaps.js';
 import { usePush }            from './hooks/usePush.js';
+import { useSeasonalTheme }   from './hooks/useSeasonalTheme.js';
+import { ThemeContext }       from './lib/theme.js';
 import { api }                from './api.js';
 import { supabase }           from './lib/supabase.js';
 import { isCurW, todayStr }   from './constants.js';
@@ -36,6 +39,9 @@ import { isStandalone }       from './lib/platform.js';
 // In sviluppo (npm run dev) l'app resta usabile da browser normale per
 // comodita'; in produzione (build) e' obbligatorio averla installata.
 const BYPASS_INSTALL_GATE = import.meta.env.DEV;
+
+// Schede apribili da una notifica con ?tab= nell'url.
+const NOTIFICATION_TABS = ['oggi', 'calendario', 'assenze', 'casa'];
 
 // Unico dato persistito lato client: quale casa era attiva l'ultima
 // volta. Tutto il resto (identità, elenco case) viene dalla sessione
@@ -81,6 +87,7 @@ function capturePendingInviteToken() {
 
 export default function App() {
   // view: 'loading' | 'auth' | 'choose-house' | 'join-house' | 'create-house' | 'app'
+  const seasonalTheme = useSeasonalTheme();
   const [view, setView] = useState('loading');
   const [authSession, setAuthSession] = useState(undefined); // undefined = non ancora controllata
   const [loadError, setLoadError] = useState(null);
@@ -271,6 +278,24 @@ export default function App() {
       goToTab('scambi');
       swapsHook.load(houseId).catch(() => {});
     }
+  }, [houseId]);
+
+  // Deep link generico da notifica (?tab=assenze), all'apertura o con l'app
+  // già aperta (messaggio push-open-tab dal service worker).
+  useEffect(() => {
+    if (!houseId) return;
+    const tabParam = new URLSearchParams(window.location.search).get('tab');
+    if (NOTIFICATION_TABS.includes(tabParam)) {
+      window.history.replaceState(window.history.state, '', window.location.pathname);
+      goToTab(tabParam);
+    }
+    function onOpenTab(e) {
+      if (!NOTIFICATION_TABS.includes(e.detail?.tab)) return;
+      setSubPage(null);
+      goToTab(e.detail.tab);
+    }
+    window.addEventListener('push-open-tab', onOpenTab);
+    return () => window.removeEventListener('push-open-tab', onOpenTab);
   }, [houseId]);
 
   useEffect(() => {
@@ -557,9 +582,10 @@ export default function App() {
   const pendingSwaps = swapsHook.swaps.filter(s => s.toUserId === userId && s.status === 'pending').length;
 
   return (
-    <>
+    <ThemeContext.Provider value={{ xmas: seasonalTheme.xmas, dark: seasonalTheme.dark }}>
+      {seasonalTheme.xmas && <Snowfall />}
       <main
-        className="px-5 flex flex-col gap-4"
+        className="relative z-[1] px-5 flex flex-col gap-4"
         style={{
           paddingTop: 'calc(env(safe-area-inset-top) + 1rem)',
           paddingBottom: 'calc(env(safe-area-inset-bottom) + 6.5rem)',
@@ -765,6 +791,6 @@ export default function App() {
 
       {/* <CatMascot weeks={weeks} userId={userId} /> */}
       <Toast toast={toast} />
-    </>
+    </ThemeContext.Provider>
   );
 }

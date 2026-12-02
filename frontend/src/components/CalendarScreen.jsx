@@ -3,7 +3,8 @@ import { ChevronLeft, ChevronRight, Loader2, Check } from 'lucide-react';
 import { MONTHS_LONG, fmt, fmtRange, todayStr } from '../constants.js';
 import { useAggregateView } from '../hooks/useAggregateView.js';
 import { findTurnoForDate, dayBackground } from '../lib/calendarBuckets.js';
-import { tint, textOnTint } from '../lib/color.js';
+import { tint, textOnTint, dayTintOptions } from '../lib/color.js';
+import { useTheme } from '../lib/theme.js';
 import { AggregateSummaryList } from './AggregateSummaryList.jsx';
 import { Avatar } from './Avatar.jsx';
 
@@ -17,6 +18,7 @@ function leadingBlanks(firstDay) {
 export function CalendarScreen({ weeks, users, rooms, userId, houseId, ensureThrough, navLoading, navError, isAbsent, onOpenTurn }) {
   const { range, perUser, days, goPrev, goNext, goToday } = useAggregateView(weeks, users, 'month', houseId, ensureThrough);
   const today = todayStr();
+  const tintOpt = dayTintOptions(useTheme().dark);
   const [selected, setSelected] = useState(today);
   const [y, m] = range.start.split('-').map(Number);
   const monthName = MONTHS_LONG[m - 1];
@@ -38,7 +40,7 @@ export function CalendarScreen({ weeks, users, rooms, userId, houseId, ensureThr
         <button
           type="button"
           onClick={handleToday}
-          className="h-9 px-3.5 rounded-full border border-border bg-card text-primary text-[.8125rem] font-bold cursor-pointer"
+          className="h-9 px-3.5 rounded-full border border-border bg-card text-primary-ink text-[.8125rem] font-bold cursor-pointer"
         >
           Oggi
         </button>
@@ -92,11 +94,11 @@ export function CalendarScreen({ weeks, users, rooms, userId, houseId, ensureThr
             const isSelected = d === selectedDay;
             const isToday = d === today;
             const style = isSelected
-              ? { background: '#17241F', color: '#FFFFFF' }
+              ? { background: 'var(--color-ink)', color: 'var(--color-card)' }
               : colors.length > 0
-              ? { background: dayBackground(colors.map(c => tint(c))), color: textOnTint(colors[0]) }
-              : { background: '#F3F5F1', color: '#56645E' };
-            if (isToday && !isSelected) style.boxShadow = 'inset 0 0 0 2px #17241F';
+              ? { background: dayBackground(colors.map(c => tint(c, tintOpt.amount, tintOpt.base))), color: textOnTint(colors[0], tintOpt.amount, tintOpt.base, tintOpt.ink) }
+              : { background: 'var(--color-page)', color: 'var(--color-ink-2)' };
+            if (isToday && !isSelected) style.boxShadow = 'inset 0 0 0 2px var(--color-ink)';
             const roomsLabel = mine.map(a => a.roomName).join(', ');
             return (
               <button
@@ -131,7 +133,7 @@ export function CalendarScreen({ weeks, users, rooms, userId, houseId, ensureThr
         <section aria-label="Dettaglio turno" className="bg-card rounded-[20px] px-4 pt-3.5 pb-1.5">
           <div className="flex items-baseline justify-between gap-2 mb-0.5">
             <h2 className="text-[.9375rem] font-bold">Turno {fmtRange(turno.start, turno.end)}</h2>
-            <span className={'text-[.75rem] font-bold flex-shrink-0 ' + (stato === 'In corso' ? 'text-primary' : 'text-ink-2')}>{stato}</span>
+            <span className={'text-[.75rem] font-bold flex-shrink-0 ' + (stato === 'In corso' ? 'text-primary-ink' : 'text-ink-2')}>{stato}</span>
           </div>
           {turno.assignments.map(a => {
             const absent = isAbsent(a.userId, turno.start, turno.end);
@@ -141,14 +143,14 @@ export function CalendarScreen({ weeks, users, rooms, userId, houseId, ensureThr
                 <span className="flex-1 min-w-0 text-[.875rem] font-semibold truncate">{a.userId === userId ? 'Tu' : a.userName}</span>
                 {absent && <span className="text-[.6875rem] font-bold text-ink-2 bg-soft px-2 py-0.5 rounded-full flex-shrink-0">Assente</span>}
                 <span className="text-[.8125rem] text-ink-2 truncate max-w-[40%]">{a.roomName}</span>
-                {a.done && <Check size={16} strokeWidth={3} className="text-primary flex-shrink-0" aria-label="Fatto" />}
+                {a.done && <Check size={16} strokeWidth={3} className="text-primary-ink flex-shrink-0" aria-label="Fatto" />}
               </div>
             );
           })}
           <button
             type="button"
             onClick={() => onOpenTurn(selectedDay)}
-            className="w-full min-h-[44px] border-0 border-t border-soft bg-transparent text-primary text-[.875rem] font-bold cursor-pointer"
+            className="w-full min-h-[44px] border-0 border-t border-soft bg-transparent text-primary-ink text-[.875rem] font-bold cursor-pointer"
           >
             Apri in Oggi
           </button>

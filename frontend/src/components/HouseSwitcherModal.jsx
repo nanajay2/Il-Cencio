@@ -41,13 +41,13 @@ export function HouseSwitcherModal({ houses, activeHouseId, onSelect, onAddExist
         <div className="flex flex-col gap-2 pt-3 border-t border-border">
           <button
             onClick={onAddExisting}
-            className="w-full py-3 rounded-2xl border-[1.5px] border-dashed border-border bg-transparent cursor-pointer text-[.85rem] font-bold text-ink-2 hover:border-primary hover:text-primary transition-colors flex items-center justify-center gap-1.5"
+            className="w-full py-3 rounded-2xl border-[1.5px] border-dashed border-border bg-transparent cursor-pointer text-[.85rem] font-bold text-ink-2 hover:border-primary hover:text-primary-ink transition-colors flex items-center justify-center gap-1.5"
           >
             <LogIn size={16} /> Entra in un'altra casa
           </button>
           <button
             onClick={onAddNew}
-            className="w-full py-3 rounded-2xl border-[1.5px] border-dashed border-border bg-transparent cursor-pointer text-[.85rem] font-bold text-ink-2 hover:border-primary hover:text-primary transition-colors flex items-center justify-center gap-1.5"
+            className="w-full py-3 rounded-2xl border-[1.5px] border-dashed border-border bg-transparent cursor-pointer text-[.85rem] font-bold text-ink-2 hover:border-primary hover:text-primary-ink transition-colors flex items-center justify-center gap-1.5"
           >
             <Home size={16} /> Crea una nuova casa
           </button>

@@ -6,9 +6,9 @@ import { ArrowRight, ShieldCheck } from 'lucide-react';
 export function UpgradeNoticeScreen({ onContinue }) {
   return (
     <div className="min-h-screen bg-page flex flex-col items-center justify-center p-6 gap-4">
-      <div className="flex justify-center text-primary"><ShieldCheck size={40} /></div>
+      <div className="flex justify-center text-primary-ink"><ShieldCheck size={40} /></div>
       <div className="text-center mb-1">
-        <div className="font-display font-extrabold text-[1.7rem] text-primary">Abbiamo aggiornato l'accesso</div>
+        <div className="font-display font-extrabold text-[1.7rem] text-primary-ink">Abbiamo aggiornato l'accesso</div>
         <p className="text-[.85rem] text-ink-2 mt-2 max-w-[340px]">
           Il PIN non è più usato. Ora si accede con email e password (o Google).
           Registrati di nuovo, poi rientra nella tua casa con il link d'invito che ti manda un coinquilino:

@@ -15,6 +15,8 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('message', (event) => {
     if (event.data?.type === 'push-open-swap') {
       window.dispatchEvent(new CustomEvent('push-open-swap', { detail: event.data }));
+    } else if (event.data?.type === 'push-open-tab') {
+      window.dispatchEvent(new CustomEvent('push-open-tab', { detail: event.data }));
     } else if (event.data?.type === 'swaps-updated') {
       window.dispatchEvent(new CustomEvent('swaps-updated'));
     }

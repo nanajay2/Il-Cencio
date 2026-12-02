@@ -108,7 +108,7 @@ export function SwapsScreen({ house, userId, weeks, currentWeek, swaps, onPropos
           </div>
           <div className="grid grid-cols-[minmax(0,1fr)_28px_minmax(0,1fr)] items-center gap-1.5">
             <div className="bg-primary-soft rounded-[14px] px-3 py-2.5">
-              <div className="text-[.6875rem] font-bold text-primary uppercase tracking-[.06em]">Tu cedi</div>
+              <div className="text-[.6875rem] font-bold text-primary-ink uppercase tracking-[.06em]">Tu cedi</div>
               <div className="text-[1rem] font-bold mt-0.5 break-words">{s.toRoomName ?? 'Turno vuoto'}</div>
             </div>
             <ArrowLeftRight size={22} className="text-ink-2 justify-self-center" aria-hidden="true" />
@@ -241,7 +241,7 @@ export function SwapsScreen({ house, userId, weeks, currentWeek, swaps, onPropos
                   type="button"
                   onClick={handlePropose}
                   disabled={!canPropose}
-                  className="h-[52px] rounded-2xl border-0 bg-soap text-ink text-[1rem] font-bold cursor-pointer hover:bg-soap-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="h-[52px] rounded-2xl border-0 bg-soap text-on-soap text-[1rem] font-bold cursor-pointer hover:bg-soap-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {saving ? 'Invio…' : `Invia proposta a ${toUserName}`}
                 </button>
