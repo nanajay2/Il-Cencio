@@ -40,6 +40,9 @@ import { isStandalone }       from './lib/platform.js';
 // comodita'; in produzione (build) e' obbligatorio averla installata.
 const BYPASS_INSTALL_GATE = import.meta.env.DEV;
 
+// Schede apribili da una notifica con ?tab= nell'url.
+const NOTIFICATION_TABS = ['oggi', 'calendario', 'assenze', 'casa'];
+
 // Unico dato persistito lato client: quale casa era attiva l'ultima
 // volta. Tutto il resto (identità, elenco case) viene dalla sessione
 // Supabase + da GET /houses/mine, mai da una cache locale non
@@ -275,6 +278,24 @@ export default function App() {
       goToTab('scambi');
       swapsHook.load(houseId).catch(() => {});
     }
+  }, [houseId]);
+
+  // Deep link generico da notifica (?tab=assenze), all'apertura o con l'app
+  // già aperta (messaggio push-open-tab dal service worker).
+  useEffect(() => {
+    if (!houseId) return;
+    const tabParam = new URLSearchParams(window.location.search).get('tab');
+    if (NOTIFICATION_TABS.includes(tabParam)) {
+      window.history.replaceState(window.history.state, '', window.location.pathname);
+      goToTab(tabParam);
+    }
+    function onOpenTab(e) {
+      if (!NOTIFICATION_TABS.includes(e.detail?.tab)) return;
+      setSubPage(null);
+      goToTab(e.detail.tab);
+    }
+    window.addEventListener('push-open-tab', onOpenTab);
+    return () => window.removeEventListener('push-open-tab', onOpenTab);
   }, [houseId]);
 
   useEffect(() => {

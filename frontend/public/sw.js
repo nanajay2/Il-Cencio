@@ -64,7 +64,14 @@ self.addEventListener('notificationclick', (event) => {
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
       const existing = clientList.find(c => c.url.includes(self.location.origin));
       if (existing) {
-        existing.postMessage({ type: 'push-open-swap', swapId: data.swapId });
+        // Scambio: apre Scambi. Altre notifiche: la scheda indicata da ?tab=
+        // nell'url (es. Assenze), altrimenti solo il focus sull'app.
+        if (data.swapId) {
+          existing.postMessage({ type: 'push-open-swap', swapId: data.swapId });
+        } else {
+          const tab = new URL(url, self.location.origin).searchParams.get('tab');
+          if (tab) existing.postMessage({ type: 'push-open-tab', tab });
+        }
         return existing.focus();
       }
       return self.clients.openWindow(url);

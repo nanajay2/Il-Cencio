@@ -109,9 +109,27 @@ export async function sendDailyReminders() {
   }
 }
 
+// Avviso stagionale a tutta la casa: chi parte per le feste segni le assenze
+// prima che vengano generati i turni di quei giorni. Il tocco apre Assenze.
+export async function sendHolidayAbsenceReminders() {
+  const houseIds = await db.getAllHouseIds();
+  for (const houseId of houseIds) {
+    try {
+      await sendNotification(houseId, {
+        title: 'Le vacanze di Natale si avvicinano',
+        body: 'Ricordati di segnare le tue assenze, così i turni delle feste tengono conto di chi non c\'è.',
+        url: '/?tab=assenze',
+      });
+    } catch (e) {
+      console.error(`Avviso assenze feste fallito per casa ${houseId}:`, e.message);
+    }
+  }
+}
+
 // Ogni giorno alle 9:00, ora del server.
 export function startReminderCron() {
   cron.schedule('0 9 * * *', sendTurnReminders);
   cron.schedule('0 9 * * *', sendMissedTurnReminders);
   cron.schedule('0 9 * * *', sendDailyReminders);
+  cron.schedule('0 9 10,15 12 *', sendHolidayAbsenceReminders); // 10 e 15 dicembre
 }
