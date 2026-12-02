@@ -1,5 +1,6 @@
 import { Home, Share2, ChevronRight, DoorOpen, Users, ClipboardList, RotateCw, Coffee, Sparkles } from 'lucide-react';
 import { usePush } from '../hooks/usePush.js';
+import { useDailyReminders } from '../hooks/useDailyReminders.js';
 
 const ROTATION_LABELS = { weekly: 'Ogni settimana', monthly: 'Ogni mese' };
 
@@ -10,6 +11,25 @@ function rotationHint(house) {
   return ROTATION_LABELS[house.rotationType] ?? ROTATION_LABELS.weekly;
 }
 
+function Switch({ on, disabled, labelledBy, onClick }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      aria-labelledby={labelledBy}
+      disabled={disabled}
+      onClick={onClick}
+      className={
+        'w-[52px] h-8 rounded-full border-0 p-[3px] flex cursor-pointer transition-colors disabled:opacity-60 disabled:cursor-default flex-shrink-0 ' +
+        (on ? 'bg-primary justify-end' : 'bg-strong justify-start')
+      }
+    >
+      <span className="w-[26px] h-[26px] rounded-full bg-card shadow-[0_1px_3px_rgba(23,36,31,.25)]" />
+    </button>
+  );
+}
+
 function ManageRow({ icon: Icon, label, hint, onClick }) {
   return (
     <button
@@ -17,7 +37,7 @@ function ManageRow({ icon: Icon, label, hint, onClick }) {
       onClick={onClick}
       className="w-full flex items-center gap-3 min-h-[52px] px-4 border-0 bg-transparent text-left text-ink cursor-pointer hover:bg-page transition-colors"
     >
-      <span className="w-[34px] h-[34px] rounded-[10px] bg-page text-primary flex items-center justify-center flex-shrink-0">
+      <span className="w-[34px] h-[34px] rounded-[10px] bg-page text-primary-ink flex items-center justify-center flex-shrink-0">
         <Icon size={18} aria-hidden="true" />
       </span>
       <span className="flex-1 min-w-0 text-[.9375rem] font-semibold truncate">{label}</span>
@@ -29,6 +49,7 @@ function ManageRow({ icon: Icon, label, hint, onClick }) {
 
 export function HouseScreen({ session, house, houseId, onOpenSwitcher, onOpenSub, onLogout, onLeaveHouse }) {
   const push = usePush();
+  const reminders = useDailyReminders(houseId);
   const isAdmin = session.isAdmin;
   const rules = house?.rules ?? [];
   const showRules = isAdmin || rules.length > 0;
@@ -63,7 +84,7 @@ export function HouseScreen({ session, house, houseId, onOpenSwitcher, onOpenSub
           <button
             type="button"
             onClick={() => onOpenSub('coinquilini')}
-            className="h-12 rounded-[14px] border-0 bg-soap text-ink text-[.9375rem] font-bold cursor-pointer flex items-center justify-center gap-2 hover:bg-soap-dark transition-colors"
+            className="h-12 rounded-[14px] border-0 bg-soap text-on-soap text-[.9375rem] font-bold cursor-pointer flex items-center justify-center gap-2 hover:bg-soap-dark transition-colors"
           >
             <Share2 size={18} aria-hidden="true" /> Invita un coinquilino
           </button>
@@ -74,7 +95,7 @@ export function HouseScreen({ session, house, houseId, onOpenSwitcher, onOpenSub
         <section aria-label="Gestione della casa" className="bg-card rounded-[20px] py-1 overflow-hidden">
           <div className="flex items-center justify-between px-4 pt-2.5 pb-1">
             <h2 className="text-[.75rem] font-bold text-ink-2 uppercase tracking-[.06em]">Gestione</h2>
-            {isAdmin && <span className="text-[.6875rem] font-bold text-primary bg-primary-soft px-2 py-[3px] rounded-full">Admin</span>}
+            {isAdmin && <span className="text-[.6875rem] font-bold text-primary-ink bg-primary-soft px-2 py-[3px] rounded-full">Admin</span>}
           </div>
           <ManageRow icon={DoorOpen} label="Stanze" hint={house.rooms.length} onClick={() => onOpenSub('stanze')} />
           {isAdmin && <ManageRow icon={Users} label="Coinquilini" hint={memberCount} onClick={() => onOpenSub('coinquilini')} />}
@@ -109,7 +130,7 @@ export function HouseScreen({ session, house, houseId, onOpenSwitcher, onOpenSub
               type="button"
               disabled={push.loading}
               onClick={() => push.subscribe(houseId)}
-              className="h-9 px-3 rounded-full border border-border bg-card text-primary text-[.8125rem] font-bold cursor-pointer flex-shrink-0"
+              className="h-9 px-3 rounded-full border border-border bg-card text-primary-ink text-[.8125rem] font-bold cursor-pointer flex-shrink-0"
             >
               Riprova
             </button>
@@ -125,6 +146,26 @@ export function HouseScreen({ session, house, houseId, onOpenSwitcher, onOpenSub
             Permesso negato. Riabilita le notifiche per questo sito dalle impostazioni del browser, poi tocca "Riprova".
           </p>
         )}
+
+
+        <div className="flex items-center gap-3 min-h-[52px] px-4 py-2 border-t border-soft">
+          <div className="flex-1 min-w-0">
+            <span id="daily-label" className="block text-[.9375rem] font-semibold">Promemoria giornalieri</span>
+            <span className="block text-[.8125rem] text-ink-2">
+              {reminders.error
+                ? `Impossibile salvare: ${reminders.error}`
+                : pushOn
+                ? 'Ogni mattina, solo se hai stanze ancora da fare nel turno.'
+                : 'Attiva prima le notifiche push.'}
+            </span>
+          </div>
+          <Switch
+            on={reminders.enabled && pushOn}
+            disabled={!pushOn || reminders.loading}
+            labelledBy="daily-label"
+            onClick={reminders.toggle}
+          />
+        </div>
 
         <button
           type="button"

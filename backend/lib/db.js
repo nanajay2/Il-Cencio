@@ -476,6 +476,29 @@ export async function deleteExpiredAbsences(cutoffDate) {
   return data?.length ?? 0;
 }
 
+// ── Promemoria giornalieri ───────────────────────────────────────
+
+export async function getDailyReminders(houseId, userId) {
+  const { data, error } = await supabase
+    .from('users').select('daily_reminders').eq('id', userId).eq('house_id', houseId).single();
+  if (error) throw error;
+  return data.daily_reminders;
+}
+
+export async function setDailyReminders(houseId, userId, enabled) {
+  const { error } = await supabase
+    .from('users').update({ daily_reminders: enabled }).eq('id', userId).eq('house_id', houseId);
+  if (error) throw error;
+}
+
+// Id dei coinquilini della casa che hanno attivato i promemoria giornalieri.
+export async function getDailyReminderUserIds(houseId) {
+  const { data, error } = await supabase
+    .from('users').select('id').eq('house_id', houseId).eq('daily_reminders', true);
+  if (error) throw error;
+  return new Set(data.map(u => u.id));
+}
+
 // ── Push subscriptions ───────────────────────────────────────────
 
 export async function getPushSubscriptions(houseId) {
@@ -622,6 +645,7 @@ export const db = {
   getRules, createRule, updateRule, deleteRule,
   getWeeks, insertWeek, deleteWeeksBefore, deleteWeeksFrom, deleteWeeksStartingAfter, setDone,
   getAbsences, insertAbsence, updateAbsence, deleteAbsence, deleteExpiredAbsences,
+  getDailyReminders, setDailyReminders, getDailyReminderUserIds,
   getPushSubscriptions, savePushSubscription, deletePushSubscription, deletePushSubscriptionByEndpoint,
   getSwapRequests, getSwapById, createSwapRequest, updateSwapStatus, getAssignment, swapAssignments,
   getAppMeta, setAppMeta,

@@ -2,11 +2,13 @@ import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
 import { fmtRange, DAYS, todayStr } from '../constants.js';
 import { useAggregateView } from '../hooks/useAggregateView.js';
 import { findTurnoForDate, dayBackground } from '../lib/calendarBuckets.js';
-import { tint, textOnTint } from '../lib/color.js';
+import { tint, textOnTint, dayTintOptions } from '../lib/color.js';
+import { useTheme } from '../lib/theme.js';
 
 export function WeekAggregateView({ weeks, users, userId, houseId, ensureThrough, navLoading, navError, onJumpToDay, onToday, anchorDay, onAnchorChange, onScrollNavigate }) {
   const { range, days, goPrev, goNext, goToday } = useAggregateView(weeks, users, 'week', houseId, ensureThrough, anchorDay, onAnchorChange);
   const today = todayStr();
+  const tintOpt = dayTintOptions(useTheme().dark);
   const isCurrentRange = today >= range.start && today <= range.end;
 
   function handleToday() {
@@ -35,7 +37,7 @@ export function WeekAggregateView({ weeks, users, userId, houseId, ensureThrough
             <button
               type="button"
               onClick={handleToday}
-              className="h-7 px-2.5 rounded-full border-0 bg-primary-soft text-primary text-[.75rem] font-bold cursor-pointer"
+              className="h-7 px-2.5 rounded-full border-0 bg-primary-soft text-primary-ink text-[.75rem] font-bold cursor-pointer"
             >
               Oggi
             </button>
@@ -70,10 +72,10 @@ export function WeekAggregateView({ weeks, users, userId, houseId, ensureThrough
           const myColors = turno ? turno.assignments.filter(a => a.userId === userId).map(a => a.roomColor) : [];
           const isToday = d === today;
           const style = isToday
-            ? { background: '#17241F', color: '#FFFFFF' }
+            ? { background: 'var(--color-ink)', color: 'var(--color-card)' }
             : myColors.length > 0
-            ? { background: dayBackground(myColors.map(c => tint(c))), color: textOnTint(myColors[0]) }
-            : { background: '#F3F5F1', color: '#56645E' };
+            ? { background: dayBackground(myColors.map(c => tint(c, tintOpt.amount, tintOpt.base))), color: textOnTint(myColors[0], tintOpt.amount, tintOpt.base, tintOpt.ink) }
+            : { background: 'var(--color-page)', color: 'var(--color-ink-2)' };
           const weekday = DAYS[new Date(d + 'T12:00:00Z').getUTCDay()].slice(0, 3);
           return (
             <button

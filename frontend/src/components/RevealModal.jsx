@@ -34,14 +34,14 @@ export function RevealModal({ week, userId, onDismiss }) {
         <span className="sparkle" /><span className="sparkle" /><span className="sparkle" />
         <span className="sparkle" /><span className="sparkle" /><span className="sparkle" />
 
-        <span className="flex justify-center text-primary mb-[14px] [animation:revealBounce_.65s_ease-in-out_infinite_alternate]"><Cat size={45} /></span>
+        <span className="flex justify-center text-primary-ink mb-[14px] [animation:revealBounce_.65s_ease-in-out_infinite_alternate]"><Cat size={45} /></span>
         <div className="text-[.72rem] font-bold uppercase tracking-[.1em] text-ink-2 mb-[10px]">
           Il tuo turno questa settimana
         </div>
         {assignments.map(a => (
           <div key={a.roomId} className="mb-1.5">
-            <span className="flex justify-center text-primary mb-1.5"><RoomIcon icon={a.roomIcon} size={36} /></span>
-            <div className="font-display font-extrabold text-[2rem] text-primary leading-[1.2]">{a.roomName}</div>
+            <span className="flex justify-center text-primary-ink mb-1.5"><RoomIcon icon={a.roomIcon} size={36} /></span>
+            <div className="font-display font-extrabold text-[2rem] text-primary-ink leading-[1.2]">{a.roomName}</div>
           </div>
         ))}
         <div className="text-[.75rem] text-ink-2 mt-2">Tocca per chiudere</div>

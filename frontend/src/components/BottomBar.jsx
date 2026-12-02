@@ -27,7 +27,7 @@ export function BottomBar({ active, pendingSwaps, onChange }) {
             aria-label={badge > 0 ? `${label}, ${badge} da gestire` : label}
             className={
               'flex-1 min-h-[52px] border-0 bg-transparent cursor-pointer flex flex-col items-center justify-center gap-[3px] text-[.6875rem] ' +
-              (isActive ? 'text-primary font-bold' : 'text-ink-2 font-semibold')
+              (isActive ? 'text-primary-ink font-bold' : 'text-ink-2 font-semibold')
             }
           >
             <span className={'relative w-14 h-[30px] rounded-full flex items-center justify-center transition-colors ' + (isActive ? 'bg-primary-soft' : '')}>
